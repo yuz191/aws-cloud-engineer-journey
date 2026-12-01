@@ -18,6 +18,8 @@ The Week 7 API Gateway, Lambda, DynamoDB, and SQS lab is in [week-07](week-07/RE
 
 The Week 8 Terraform VPC configuration and command guide are in [week-08](week-08/README.md).
 
+The Week 9 Docker image, ECS Fargate deployment, and screenshots are in [week-09](week-09/README.md).
+
 ## PropertyLite
 
 Open Ubuntu with `wsl -d Ubuntu`, then run:
