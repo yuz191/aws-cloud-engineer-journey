@@ -20,6 +20,8 @@ The Week 8 Terraform VPC configuration and command guide are in [week-08](week-0
 
 The Week 9 Docker image, ECS Fargate deployment, and screenshots are in [week-09](week-09/README.md).
 
+The Week 10 GitHub Actions workflow and OIDC explanation are in [week-10](week-10/README.md).
+
 ## PropertyLite
 
 Open Ubuntu with `wsl -d Ubuntu`, then run:
