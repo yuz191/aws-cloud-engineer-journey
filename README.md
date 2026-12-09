@@ -22,6 +22,8 @@ The Week 9 Docker image, ECS Fargate deployment, and screenshots are in [week-09
 
 The Week 10 GitHub Actions workflow and OIDC explanation are in [week-10](week-10/README.md).
 
+The Week 11 CloudWatch dashboard, CPU alarm, cost check, and Well-Architected review are in [week-11](week-11/README.md).
+
 ## PropertyLite
 
 Open Ubuntu with `wsl -d Ubuntu`, then run:
