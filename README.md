@@ -24,6 +24,8 @@ The Week 10 GitHub Actions workflow and OIDC explanation are in [week-10](week-1
 
 The Week 11 CloudWatch dashboard, CPU alarm, cost check, and Well-Architected review are in [week-11](week-11/README.md).
 
+The Week 12 capstone (one Terraform environment with blue/green deploys and an AZ failure runbook) is in [week-12](week-12/README.md).
+
 ## PropertyLite
 
 Open Ubuntu with `wsl -d Ubuntu`, then run:
