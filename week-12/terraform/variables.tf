@@ -9,6 +9,12 @@ variable "github_repo" {
   default     = "yuz191/aws-cloud-engineer-journey"
 }
 
+variable "github_repo_with_ids" {
+  description = "The same repo as GitHub now writes it in the OIDC sub claim: owner@owner-id/name@repo-id"
+  type        = string
+  default     = "yuz191@71933048/aws-cloud-engineer-journey@1384130104"
+}
+
 variable "github_oidc_provider_arn" {
   description = "ARN of an existing GitHub OIDC provider. Leave empty to create one."
   type        = string

@@ -62,11 +62,16 @@ data "aws_iam_policy_document" "github_assume" {
       variable = "token.actions.githubusercontent.com:aud"
       values   = ["sts.amazonaws.com"]
     }
-    # Only the main branch of my repo can deploy.
+    # Only the main branch of my repo can deploy. GitHub's tokens for this repo
+    # now put the owner and repo IDs in the sub claim, so the old format alone
+    # was denied. Both formats are listed; neither has a wildcard.
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repo}:ref:refs/heads/main"]
+      values = [
+        "repo:${var.github_repo_with_ids}:ref:refs/heads/main",
+        "repo:${var.github_repo}:ref:refs/heads/main",
+      ]
     }
   }
 }
