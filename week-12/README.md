@@ -53,6 +53,14 @@ printf 'nameserver 8.8.8.8\n' > /tmp/resolv.conf
 unshare -rm bash -c 'mount --bind /tmp/resolv.conf /etc/resolv.conf && bash week-12/capstone.sh down'
 ```
 
+When I tore it down, `terraform destroy` removed all 49 resources in about 4 minutes. Most of that was the internet gateway, which waits for the NAT Gateway and ALB network interfaces to go away. Three things were left that Terraform doesn't manage, so I removed them by hand:
+
+- The Container Insights log group `/aws/ecs/containerinsights/propertylite-cluster/performance`. It came back once after I deleted it, probably because the last metrics arrived late. The second delete stayed gone.
+- Task definitions `propertylite-green:2-4`, which `deploy.sh` had registered. They're free, but I deregistered them anyway.
+- The `DEPLOY_ENABLED` repo variable goes back to `false`, so a push can't try to deploy to an environment that's gone.
+
+Then I checked with the CLI. The cluster was `INACTIVE`, and there were no Week 12 VPCs, NAT Gateways, Elastic IPs, load balancers, network interfaces, DynamoDB tables, ECR repos, alarms, dashboards, SNS topics, IAM roles, or log groups left.
+
 ## Cost
 
 While it is up, the main costs are the NAT Gateway (about $0.045/hour), the ALB (about $0.023/hour), and two 0.25 vCPU Fargate tasks (about $0.025/hour together). That is roughly $0.10/hour, so I only keep it up while I'm working on it. DynamoDB on-demand is close to $0 for this traffic.
