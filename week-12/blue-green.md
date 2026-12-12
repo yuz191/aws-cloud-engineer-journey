@@ -61,3 +61,24 @@ So a deploy takes a bit under 3 minutes, and almost all of that is starting the 
 **Rollback.** Right after, I ran `deploy.sh rollback`. Blue started again at 10:34:08, the listener moved back at 10:35:01, and it finished at 10:35:21. That is under a minute to get traffic back, and the probe saw 0 failures out of 306 requests.
 
 ![Healthy targets per color during the deploys and the AZ drill](screenshots/healthy-targets.png)
+
+## Through the real pipeline
+
+Then I pushed the Week 12 commits to `main`. The [first run](https://github.com/yuz191/aws-cloud-engineer-journey/actions/runs/49027504609) failed at the OIDC step with `Not authorized to perform sts:AssumeRoleWithWebIdentity`, and nothing got built. CloudTrail showed the token's subject:
+
+```
+repo:yuz191@71933048/aws-cloud-engineer-journey@1384130104:ref:refs/heads/main
+```
+
+GitHub now puts the owner and repo IDs in the `sub` claim for my repo. My trust policy only had `repo:yuz191/aws-cloud-engineer-journey:ref:refs/heads/main`, which is the format from Week 10, so AWS said no. I added the new format to the trust policy in [iam.tf](terraform/iam.tf), still as an exact match with no wildcard, and re-ran the job.
+
+Attempt 2 passed in about 4 minutes:
+
+| Time (CST) | Step |
+| --- | --- |
+| 15:47:42 | OIDC role assumed (1 s) |
+| 15:47:44 | Image built and pushed (8 s, the layers were cached) |
+| 15:47:52 | `deploy.sh` started, blue live, new image to green |
+| 15:51:42 | Done, green live |
+
+After that, `/health` on the ALB returned `{"color":"green","status":"ok","version":"1d119b8"}`. That is the commit SHA, so the code that's live is the code I pushed. The probe sent 1,084 requests during the run and **none of them failed**.

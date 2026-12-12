@@ -67,6 +67,8 @@ The first run failed right away because Terraform couldn't resolve `sts.us-east-
 
 **Deploys and the AZ drill.** See [blue-green.md](blue-green.md) and [dr-runbook.md](dr-runbook.md). In short, a bad image was stopped before users saw it, and a good deploy and a rollback both had 0 failed requests. Losing one AZ caused about 30 seconds of errors for some requests.
 
+**Pipeline.** The first push failed at the OIDC step, because GitHub's token now has the repo IDs in its `sub` claim. After I fixed the trust policy, the re-run deployed commit `1d119b8` to green in about 4 minutes with no failed requests. The details are in [blue-green.md](blue-green.md).
+
 **Monitoring.** I made these graphs with `capstone.sh graphs`, from the same metrics as the dashboard. Both alarms stayed `OK` the whole time. CPU never got above about 7%, and the 5xx alarm didn't catch the AZ drill (explained in the runbook).
 
 ![ECS CPU for both colors](screenshots/cpu.png)
