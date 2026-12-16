@@ -1,4 +1,6 @@
-FROM python:3.12-slim
+# Docker's official image, from AWS's mirror. The pipeline once failed pulling
+# from Docker Hub (401), and ECR Public doesn't have that problem.
+FROM public.ecr.aws/docker/library/python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
