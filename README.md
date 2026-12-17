@@ -19,16 +19,3 @@ My work for the IDX Exchange AWS Cloud Engineer Intern program. I went through a
 | 10 | GitHub Actions with OIDC | [week-10](week-10/README.md) |
 | 11 | CloudWatch, cost check, Well-Architected review | [week-11](week-11/README.md) |
 | 12 | Capstone: blue/green deploys, AZ failure drill, walkthrough video, practice exams | [week-12](week-12/README.md) |
-
-## Run PropertyLite locally
-
-The app lives in [propertylite](propertylite/) and is reused by the later weeks. In WSL:
-
-```bash
-cd propertylite
-source ~/.venvs/propertylite/bin/activate
-python3 app.py
-curl http://localhost:8080/health
-```
-
-It reads `PROPERTY_DATA_PATH` if set, otherwise `rets_property_sample.csv`. The sample data is for training only.
