@@ -1,58 +1,40 @@
 # AWS Cloud Engineer Journey
 
-Week 0 environment setup and the PropertyLite starter application from the IDX Exchange AWS Cloud Engineer Intern Handbook.
+My work for the IDX Exchange AWS Cloud Engineer Intern program. I went through all 12 weeks, from account setup to a capstone that deploys the whole PropertyLite stack with Terraform and GitHub Actions. Every week's resources were torn down after the lab.
 
-The setup record is in [week-00](week-00/README.md). The reusable application stays in [propertylite](propertylite/) so later weeks can deploy the same code.
+## Weeks
 
-The Week 1 account setup deliverable is in [week-01](week-01/README.md).
+| Week | Topic | Deliverable |
+| --- | --- | --- |
+| 0 | Environment setup and PropertyLite app | [week-00](week-00/README.md) |
+| 1 | Account setup, MFA, billing alerts | [week-01](week-01/README.md) |
+| 2 | IAM policies and scoping | [week-02](week-02/README.md) |
+| 3 | EC2 deploy, EBS snapshot, troubleshooting | [week-03](week-03/runbook.md) |
+| 4 | S3, RDS, DynamoDB | [week-04](week-04/README.md) |
+| 5 | Custom VPC, bastion, NAT | [week-05](week-05/README.md) |
+| 6 | ALB + Auto Scaling load test | [week-06](week-06/load-test-report.md) |
+| 7 | API Gateway, Lambda, SQS | [week-07](week-07/README.md) |
+| 8 | Terraform VPC | [week-08](week-08/README.md) |
+| 9 | Docker and ECS Fargate | [week-09](week-09/README.md) |
+| 10 | GitHub Actions with OIDC | [week-10](week-10/README.md) |
+| 11 | CloudWatch, cost check, Well-Architected review | [week-11](week-11/README.md) |
+| 12 | Capstone: blue/green deploys, AZ failure drill, walkthrough video, practice exams | [week-12](week-12/README.md) |
 
-The Week 2 IAM policy and scope explanation are in [week-02](week-02/README.md).
+## Run PropertyLite locally
 
-The Week 3 EC2 deployment, EBS snapshot, troubleshooting, and cleanup record is in [week-03](week-03/runbook.md).
-
-The Week 4 S3, RDS, DynamoDB, data sanitization, and cleanup record is in [week-04](week-04/README.md).
-
-The Week 5 custom VPC, bastion SSH path, NAT verification, network diagram, and cleanup record are in [week-05](week-05/README.md).
-
-The Week 7 API Gateway, Lambda, DynamoDB, and SQS lab is in [week-07](week-07/README.md).
-
-The Week 8 Terraform VPC configuration and command guide are in [week-08](week-08/README.md).
-
-The Week 9 Docker image, ECS Fargate deployment, and screenshots are in [week-09](week-09/README.md).
-
-The Week 10 GitHub Actions workflow and OIDC explanation are in [week-10](week-10/README.md).
-
-The Week 11 CloudWatch dashboard, CPU alarm, cost check, and Well-Architected review are in [week-11](week-11/README.md).
-
-The Week 12 capstone (one Terraform environment with blue/green deploys and an AZ failure runbook) is in [week-12](week-12/README.md).
-
-## PropertyLite
-
-Open Ubuntu with `wsl -d Ubuntu`, then run:
+The app lives in [propertylite](propertylite/) and is reused by the later weeks. In WSL:
 
 ```bash
-cd /mnt/d/UIUC/career/IDX_Exchange/aws-cloud-engineer-journey/propertylite
+cd propertylite
 source ~/.venvs/propertylite/bin/activate
 python3 app.py
-```
-
-In another terminal:
-
-```bash
 curl http://localhost:8080/health
-curl http://localhost:8080/properties
-curl http://localhost:8080/properties/R100234
 ```
 
-The sample data is for local training. The application reads `PROPERTY_DATA_PATH` when set, otherwise `rets_property_sample.csv` in the current directory.
+It reads `PROPERTY_DATA_PATH` if set, otherwise `rets_property_sample.csv`. The sample data is for training only.
 
-## Week 0 checklist
+## Status
 
-- [x] AWS personal account created and console login verified
-- [x] Ubuntu WSL 2, AWS CLI, Git, VS Code extensions, and Terraform verified
-- [x] GitHub repository created and this project pushed
-- [x] All three PropertyLite endpoints return JSON
+All 12 weeks are done. The capstone environment is torn down, and the `DEPLOY_ENABLED` repo variable is back to `false`, so a push doesn't try to deploy. SAA-C03 practice scores: 52/65 and 57/65.
 
-Ubuntu is installed in `D:\Program Files\Ubuntu` and opens as user `yuz191`. The account owner set its password privately, so `sudo` is available when needed.
-
-Do not commit AWS credentials, access keys, or personal account recovery information.
+No AWS credentials or keys are committed to this repo.
