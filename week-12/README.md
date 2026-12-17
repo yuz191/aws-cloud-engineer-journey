@@ -87,7 +87,7 @@ The first run failed right away because Terraform couldn't resolve `sts.us-east-
 
 ## Walkthrough
 
-Video link: TODO
+Video link: https://drive.google.com/file/d/1gQpCMIyOsuFL76zATuqJ3gqzdi9ipOJS/view?usp=sharing
 
 ## Practice exams
 
