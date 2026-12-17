@@ -32,7 +32,3 @@ curl http://localhost:8080/health
 ```
 
 It reads `PROPERTY_DATA_PATH` if set, otherwise `rets_property_sample.csv`. The sample data is for training only.
-
-## Status
-
-All 12 weeks are done. The capstone environment is torn down, and the `DEPLOY_ENABLED` repo variable is back to `false`, so a push doesn't try to deploy. SAA-C03 practice scores: 52/65 and 57/65.
